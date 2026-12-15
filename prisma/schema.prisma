@@ -1,15 +1,72 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+model Client {
+  id     Int     @id @default(autoincrement())
+  name   String
+  phone  String  @unique
+  orders Order[]
+}
+
+model RestaurantTable {
+  id       Int     @id @default(autoincrement())
+  number   Int     @unique
+  capacity Int
+  orders   Order[]
+}
+
+model Category {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id         Int         @id @default(autoincrement())
+  name       String
+  price      Decimal     @db.Decimal(10, 2)
+  categoryId Int
+  category   Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+}
+
+model Order {
+  id        Int             @id @default(autoincrement())
+  createdAt DateTime        @default(now())
+  status    OrderStatus     @default(PENDING)
+  version   Int             @default(0)
+  clientId  Int
+  tableId   Int
+  client    Client          @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  table     RestaurantTable @relation(fields: [tableId], references: [id], onDelete: Restrict)
+  items     OrderItem[]
+
+  @@index([clientId])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id         Int      @id @default(autoincrement())
+  quantity   Int
+  unitPrice  Decimal  @db.Decimal(10, 2)
+  orderId    Int
+  menuItemId Int
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, menuItemId])
 }
