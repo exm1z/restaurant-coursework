@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система замовлень ресторану</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Система замовлень ресторану</h1>
+        <p>Управління меню та замовленнями</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Меню ресторану</h2>
+            <select id="category"></select>
+            <button id="loadMenu">Показати меню</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Назва</th>
+                        <th>Категорія</th>
+                        <th>Ціна</th>
+                    </tr>
+                </thead>
+                <tbody id="menu"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Створення замовлення</h2>
+
+            <label for="client">Клієнт</label>
+            <select id="client"></select>
+
+            <label for="table">Столик</label>
+            <select id="table"></select>
+
+            <div id="items"></div>
+
+            <button id="addItem">Додати страву</button>
+            <button id="createOrder">Створити замовлення</button>
+        </section>
+
+        <section>
+            <h2>Замовлення</h2>
+
+            <select id="status">
+                <option value="PENDING">Очікують виконання</option>
+                <option value="COMPLETED">Виконані</option>
+                <option value="CANCELLED">Скасовані</option>
+            </select>
+
+            <button id="loadOrders">Показати замовлення</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Номер</th>
+                        <th>Клієнт</th>
+                        <th>Дата</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="orders"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Статистика доходів</h2>
+            <button id="loadRevenue">Оновити статистику</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категорія</th>
+                        <th>Замовлення</th>
+                        <th>Кількість страв</th>
+                        <th>Дохід</th>
+                    </tr>
+                </thead>
+                <tbody id="revenue"></tbody>
+            </table>
+            <h3 id="total"></h3>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

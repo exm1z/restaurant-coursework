@@ -2,8 +2,36 @@ const express = require("express");
 const orderService = require("./services/orderService");
 const queryService = require("./services/queryService");
 const app = express();
+const path = require("path");
+const prisma = require("./prisma");
 
 app.use(express.json());
+
+app.use("/ui", express.static(
+    path.join(__dirname, "../public")
+));
+
+app.get("/reference-data", async (req, res) => {
+    try {
+        const [clients, tables, categories, menuItems] =
+            await Promise.all([
+                prisma.client.findMany(),
+                prisma.restaurantTable.findMany(),
+                prisma.category.findMany(),
+                prisma.menuItem.findMany()
+            ]);
+        res.json({
+            clients,
+            tables,
+            categories,
+            menuItems
+        });
+    } catch (error) {
+        res.status(500).json({
+            error: "Internal server error"
+        });
+    }
+});
 
 app.get("/", (req, res) => {
     res.json({ message: "Restaurant order system" });
